@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "inboxfound",
+  "description": "Official InboxFound plugin for Claude Code — live B2B work email finder and verifier with one-click OAuth 2.1 and 1,000-row bulk CSV support.",
+  "owner": {
+    "name": "InboxFound",
+    "email": "jarvis@newbizbot.ai"
+  },
+  "plugins": [
+    {
+      "name": "inboxfound",
+      "description": "Find and live-verify B2B work emails with bulk CSV/JSON (up to 1,000 rows/call), catch-all profile proof, OAuth 2.1, and $0 charge on maybes.",
+      "version": "1.0.0",
+      "author": {
+        "name": "InboxFound",
+        "email": "jarvis@newbizbot.ai"
+      },
+      "category": "productivity",
+      "source": "./",
+      "homepage": "https://inboxfound.com",
+      "repository": "https://github.com/NewBizBot/inboxfound",
+      "license": "MIT",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}

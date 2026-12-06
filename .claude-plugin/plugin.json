@@ -1,0 +1,21 @@
+{
+  "name": "inboxfound",
+  "version": "1.0.0",
+  "description": "Find and live-verify B2B work emails with bulk CSV/JSON batches (up to 1,000 rows/call), catch-all profile proof, one-click OAuth 2.1, and $0 charge when unclear.",
+  "author": {
+    "name": "InboxFound",
+    "email": "jarvis@newbizbot.ai"
+  },
+  "homepage": "https://inboxfound.com",
+  "repository": "https://github.com/NewBizBot/inboxfound",
+  "license": "MIT",
+  "keywords": [
+    "email-finder",
+    "email-verification",
+    "b2b",
+    "lead-enrichment",
+    "sales",
+    "mcp",
+    "catch-all"
+  ]
+}

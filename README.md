@@ -1,9 +1,9 @@
-# InboxFound — MCP Server & Agent Skill
+# InboxFound — MCP Server, Claude Plugin & Agent Skill
 
-Live-checked B2B work email finder and verifier built for AI agents and APIs.
+Live-checked B2B work email finder and verifier built for **Claude Code**, **Claude.ai**, **ChatGPT Apps / Connectors**, **Cursor**, **Codex**, and APIs.
 
 - **Hosted Streamable HTTP MCP:** `https://inboxfound.com/api/mcp`
-- **Authentication:** One-click **OAuth 2.1** (PKCE S256, RFC 9728 / RFC 8414) or `Authorization: Bearer $INBOXFOUND_API_KEY`
+- **Authentication:** One-click **OAuth 2.1** (PKCE S256, `refresh_token`, `offline_access`, RFC 9728 / RFC 8414 / OIDC discovery) or `Authorization: Bearer $INBOXFOUND_API_KEY`
 - **Pricing:** `$0.008` per qualified find · `$0.002` per definite verify · **`$0.00`** on `not_found`, unresolved `catch_all`, `unknown`, and `incomplete` · catch-all profile matching included at no surcharge · **500 verified finds free** (no card, no subscriptions, credits never expire)
 - **Spend Safety:** Pure prepaid balance (`Auto top-up` off by default) + deterministic idempotent retries (`$0.00` on replay)
 
@@ -11,18 +11,33 @@ Website: [inboxfound.com](https://inboxfound.com) · Docs: [docs.inboxfound.com]
 
 ---
 
-## Quick Connect (No Local Install Required)
+## Install & Connect
 
-### Claude Code (One-Click OAuth 2.1)
+### Claude Code Plugin (MCP + Skill + Slash Commands)
+Includes the hosted OAuth 2.1 MCP server, the full InboxFound agent skill, and `/inboxfound:find-email`, `/inboxfound:verify-email`, and `/inboxfound:enrich-csv` commands:
+```bash
+/plugin marketplace add NewBizBot/inboxfound
+/plugin install inboxfound@inboxfound
+```
+
+### Claude Code (Standalone MCP — One-Click OAuth 2.1)
 ```bash
 claude mcp add --transport http inboxfound https://inboxfound.com/api/mcp
 ```
 
-### Claude Code (Headless / CI API Key)
-```bash
-claude mcp add --transport http --scope project inboxfound https://inboxfound.com/api/mcp \
-  --header 'Authorization: Bearer ${INBOXFOUND_API_KEY}'
+### Claude.ai & Claude Desktop (Custom Connector)
+Add a remote MCP connector under **Settings → Connectors** pointing to:
+```text
+https://inboxfound.com/api/mcp
 ```
+Click **Connect** and sign in with InboxFound via OAuth 2.1 (no API key needed).
+
+### ChatGPT (Apps / Custom MCP Connector)
+In ChatGPT (**Settings → Connectors / Apps → Create**), add a remote MCP server pointing to:
+```text
+https://inboxfound.com/api/mcp
+```
+Choose **OAuth** authentication (InboxFound supports OAuth 2.1, PKCE S256, Dynamic Client Registration, `offline_access`, and `refresh_token` rotation).
 
 ### Cursor (`.cursor/mcp.json`)
 ```json
@@ -35,19 +50,12 @@ claude mcp add --transport http --scope project inboxfound https://inboxfound.co
 }
 ```
 
-### Claude.ai / Claude Desktop / ChatGPT Connectors
-Add a custom remote MCP connector pointing to:
-```text
-https://inboxfound.com/api/mcp
-```
-Sign in with InboxFound via OAuth 2.1 when prompted (no manual API key needed).
-
 ### OpenAI Codex CLI
 ```bash
 codex mcp add inboxfound --url https://inboxfound.com/api/mcp --bearer-token-env-var INBOXFOUND_API_KEY
 ```
 
-### Install the Agent Skill (`skills.sh` / Claude Code / Cursor / Codex / OpenClaw)
+### Agent Skill (`skills.sh` / Claude Code / Cursor / Codex / OpenClaw)
 ```bash
 npx skills add NewBizBot/inboxfound
 ```
@@ -69,17 +77,20 @@ npx skills add NewBizBot/inboxfound
 
 ---
 
-## Example Agent Prompt
+## Claude Code Slash Commands
 
-> "Check my InboxFound balance first, then find live-verified work emails for these 250 prospects using `find_emails_batch`, poll `get_batch` until complete, and export only verified hits as CSV (skip unconfirmed catch-alls)."
+- `/inboxfound:find-email <Full Name> <company.com>` — Pre-flight budget check + live work-email discovery & verification.
+- `/inboxfound:verify-email <email@company.com>` — Live mail-host verification with catch-all profile proof.
+- `/inboxfound:enrich-csv <path/to/leads.csv> [find|verify]` — Upfront max-cost preview + 1,000-row chunked batch submission + clean CSV export.
 
 ---
 
 ## Machine-Readable Discovery
 
+- **Official MCP Registry:** `com.inboxfound/mcp` (`https://registry.modelcontextprotocol.io/v0/servers?search=inboxfound`)
 - **MCP Server Card:** `https://inboxfound.com/.well-known/mcp/server-card.json`
 - **OAuth Protected Resource Metadata (RFC 9728):** `https://inboxfound.com/.well-known/oauth-protected-resource/api/mcp`
-- **OAuth Authorization Server Metadata (RFC 8414):** `https://inboxfound.com/.well-known/oauth-authorization-server`
+- **OAuth Authorization Server / OIDC Metadata:** `https://inboxfound.com/.well-known/oauth-authorization-server` · `https://inboxfound.com/.well-known/openid-configuration`
 - **Agent Playbook (`SKILL.md`):** `https://inboxfound.com/skill.md`
 - **LLM Index:** `https://inboxfound.com/llms.txt`
 - **REST OpenAPI 3.1 Spec:** `https://inboxfound.com/openapi.yaml`
