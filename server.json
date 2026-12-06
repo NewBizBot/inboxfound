@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.inboxfound/mcp",
+  "title": "InboxFound — Live B2B Email Finder & Verifier",
+  "description": "Find and live-verify work emails with bulk CSV/JSON (1,000/call), OAuth 2.1, and $0 on maybes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://inboxfound.com",
+  "repository": {
+    "url": "https://github.com/NewBizBot/inboxfound",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://inboxfound.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://inboxfound.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://inboxfound.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer API key ('Bearer ak_...') for headless clients. Interactive MCP clients use automatic OAuth 2.1 discovery.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
