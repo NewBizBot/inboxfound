@@ -10,7 +10,7 @@
     {
       "name": "inboxfound",
       "description": "Find and live-verify B2B work emails with bulk CSV/JSON (up to 1,000 rows/call), catch-all profile proof, OAuth 2.1, and $0 charge on maybes.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "InboxFound",
         "email": "jarvis@newbizbot.ai"

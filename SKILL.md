@@ -1,7 +1,7 @@
 ---
 name: inboxfound
 description: Find and live-verify B2B work emails via InboxFound MCP (https://inboxfound.com/api/mcp) or REST API (https://inboxfound.com/api/v1). Use when enriching leads, finding work emails from names and company domains, or verifying email lists before outbound sending.
-version: 1.0.1
+version: 1.0.2
 ---
 
 # InboxFound Agent Playbook
