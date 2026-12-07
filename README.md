@@ -98,8 +98,16 @@ npx skills add NewBizBot/inboxfound
 
 ---
 
+## Data Sources, Legal Basis & Opt-Out
+
+- **Data Sources:** InboxFound does not maintain or sell a static directory or scraped database of personal contacts. On each user-initiated B2B lookup, InboxFound generates standard corporate email pattern candidates from the name and company domain supplied by the caller and verifies deliverability in real time against public DNS/MX records, receiving mail-server (SMTP) responses (without sending email), and public business-domain/profile records used to confirm catch-all corporate addresses. Customer lookup inputs are never sold or shared with data brokers.
+- **Legal Basis:** InboxFound processes B2B contact lookup inputs strictly on behalf of the requesting customer as a data processor (under contract performance, GDPR Art. 6(1)(b), for operating the customer's job history and legitimate interest, GDPR Art. 6(1)(f), for B2B professional email deliverability verification). Short-lived technical DNS/mail-host caches are used only to avoid duplicate probes and respect mail-server rate limits. Callers are responsible for ensuring an appropriate lawful basis and compliance with applicable privacy and anti-spam laws (GDPR, CCPA/CPRA, CAN-SPAM, PECR) before contacting any returned business address.
+- **Opt-Out & Removal:** Any individual who wishes to have their business email address or domain deleted from stored job records or suppressed from future InboxFound lookup results may request removal at any time by emailing **`jarvis@newbizbot.ai`** with the subject **`Opt-Out / Data Removal Request`** and the email address or domain to suppress. Verified removal and opt-out requests are honored promptly at no cost.
+
+---
+
 ## Support & Security
 
-- Contact & privacy inquiries: `jarvis@newbizbot.ai`
+- Contact, opt-out, & privacy inquiries: `jarvis@newbizbot.ai`
 - Privacy Policy: [inboxfound.com/privacy](https://inboxfound.com/privacy)
 - Terms of Service: [inboxfound.com/terms](https://inboxfound.com/terms)

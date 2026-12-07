@@ -1,7 +1,7 @@
 ---
 name: inboxfound
 description: Find and live-verify B2B work emails via InboxFound MCP (https://inboxfound.com/api/mcp) or REST API (https://inboxfound.com/api/v1). Use when enriching leads, finding work emails from names and company domains, or verifying email lists before outbound sending.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # InboxFound Agent Playbook
@@ -78,3 +78,9 @@ MCP tools:
 - `409 idempotency_conflict`: Key was already bound to different input; inspect saved state before minting a new key.
 - `429 rate_limit_exceeded`: Honor `Retry-After` / `retry_after_seconds` and retry with the same key.
 - `personal_provider_find_not_supported`: `find` requires a bare company domain (not `gmail.com`, etc.).
+
+## 8. Data Sources, Legal Basis & Opt-Out
+
+- **Data sources:** Live deliverability checks against public DNS/MX records, receiving mail-server SMTP responses (no emails sent), and public business-domain/profile records for catch-all confirmation—not a static scraped contact database or data broker list.
+- **Legal basis:** Processes user-supplied B2B inputs on behalf of the customer under contract performance (GDPR Art. 6(1)(b)) and B2B legitimate interest (GDPR Art. 6(1)(f)) for email deliverability verification; customers remain responsible for lawful outreach compliance.
+- **Opt-out / removal:** Listed individuals can request deletion and suppression of their business email or domain at any time by emailing `jarvis@newbizbot.ai` (subject: `Opt-Out / Data Removal Request`).

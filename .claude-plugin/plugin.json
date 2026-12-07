@@ -1,6 +1,6 @@
 {
   "name": "inboxfound",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find and live-verify B2B work emails with bulk CSV/JSON batches (up to 1,000 rows/call), catch-all profile proof, one-click OAuth 2.1, and $0 charge when unclear.",
   "author": {
     "name": "InboxFound",
