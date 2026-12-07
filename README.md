@@ -3,7 +3,7 @@
 Live-checked B2B work email finder and verifier built for **Claude Code**, **Claude.ai**, **ChatGPT Apps / Connectors**, **Cursor**, **Codex**, and APIs.
 
 - **Hosted Streamable HTTP MCP:** `https://inboxfound.com/api/mcp`
-- **Authentication:** One-click **OAuth 2.1** (PKCE S256, rotating `refresh_token`, `offline_access`, RFC 9728 / RFC 8414 discovery) or `Authorization: Bearer $INBOXFOUND_API_KEY`
+- **Authentication:** One-click **OAuth 2.1** (PKCE S256, rotating `refresh_token`, `offline_access`, RFC 9728 / RFC 8414 discovery) or `Authorization: Bearer YOUR_API_KEY`
 - **Pricing:** `$0.008` per qualified find · `$0.002` per definite verify · **`$0.00`** on `not_found`, unresolved `catch_all`, `unknown`, and `incomplete` · catch-all profile matching included at no surcharge · **500 verified finds free** (no card, no subscriptions, credits never expire)
 - **Spend Safety:** Pure prepaid balance (`Auto top-up` off by default) + deterministic idempotent retries (`$0.00` on replay)
 
@@ -52,7 +52,8 @@ Choose **OAuth** authentication (InboxFound supports OAuth 2.1, PKCE S256, Dynam
 
 ### OpenAI Codex CLI
 ```bash
-codex mcp add inboxfound --url https://inboxfound.com/api/mcp --bearer-token-env-var INBOXFOUND_API_KEY
+codex mcp add inboxfound --url https://inboxfound.com/api/mcp
+codex mcp login inboxfound
 ```
 
 ### Agent Skill (`skills.sh` / Claude Code / Cursor / Codex / OpenClaw)

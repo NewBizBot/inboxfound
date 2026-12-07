@@ -10,12 +10,12 @@ Use InboxFound to find work emails (`name` + bare company `domain`) and verify m
 
 ## 1. Authentication & Secret Hygiene
 
-- **OAuth 2.1 (recommended for MCP):** Add `https://inboxfound.com/api/mcp` in Claude, Claude Code, or Cursor and sign in with your InboxFound account. No manual API key is needed; manage or revoke connected clients at `https://inboxfound.com/app/keys`.
-- **API keys (REST & headless MCP):** Read the key from the `INBOXFOUND_API_KEY` environment variable. Never echo, print, commit, or paste raw `ak_...` secrets into chat messages, logs, or project files. Keys are scoped (`find`, `verify`, or both) and created at `https://inboxfound.com/app/keys`.
+- **OAuth 2.1 (recommended for MCP):** Add `https://inboxfound.com/api/mcp` in Claude, Claude Code, ChatGPT, or Cursor and sign in with your InboxFound account. No manual API key is needed; manage or revoke connected clients at `https://inboxfound.com/app/keys`.
+- **API keys (REST & headless MCP):** For direct REST API calls, authenticate with `Authorization: Bearer YOUR_API_KEY` using a scoped key (`find`, `verify`, or both) created at `https://inboxfound.com/app/keys`. Never echo, print, commit, or paste raw API keys into chat messages, logs, or project files.
 
 ## 2. Connect via MCP (Recommended) or REST
 
-- **Hosted Streamable HTTP MCP:** `https://inboxfound.com/api/mcp` (OAuth 2.1 or `Authorization: Bearer $INBOXFOUND_API_KEY`)
+- **Hosted Streamable HTTP MCP:** `https://inboxfound.com/api/mcp` (OAuth 2.1 or `Authorization: Bearer YOUR_API_KEY`)
 - **REST Base URL:** `https://inboxfound.com` (OpenAPI 3.1: `https://inboxfound.com/openapi.yaml`)
 
 MCP tools:
@@ -72,7 +72,7 @@ MCP tools:
 
 ## 7. Error Recovery
 
-- `401 valid_api_key_required` / `invalid_or_revoked_key`: Re-authorize via OAuth or check `INBOXFOUND_API_KEY`.
+- `401 valid_api_key_required` / `invalid_or_revoked_key`: Re-authorize via OAuth or verify the configured API key at `https://inboxfound.com/app/keys`.
 - `402 insufficient_funds`: Stop submitting, inform the owner to add prepaid credit at `https://inboxfound.com/app/billing`, then resume using the saved row keys.
 - `403 key_scope_denied`: Check `get_account` scopes; re-authorize with `find` / `verify` permissions or create a scoped key at `https://inboxfound.com/app/keys`.
 - `409 idempotency_conflict`: Key was already bound to different input; inspect saved state before minting a new key.
