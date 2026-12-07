@@ -24,9 +24,9 @@ MCP tools:
 - `verify_email`: `{ email, idempotency_key? }`
 - `find_emails_batch`: `{ jobs?: [{ name, domain, key? }], csv?: "...", batch_id?, compact? }` (up to 1,000 rows/call; share one `batch_id` across chunks for 1,000-10,000+ rows; >50 rows auto-compact)
 - `verify_emails_batch`: `{ jobs?: [{ email, key? }], csv?: "...", batch_id?, compact? }` (up to 1,000 rows/call; accepts CSV or newline-separated emails; >50 rows auto-compact)
-- `get_batch` (free): `{ batch_id, operation?, view?: "summary" | "compact" | "csv" | "full", status_filter?, limit?, offset?, advance? }` — tracks progress across the entire batch, advances up to 40 pending jobs, and exports paginated JSON or formula-safe CSV
-- `list_batches` (free): `{ operation?, limit? }` — lists recent MCP batches so you can resume runs across conversations
-- `get_jobs` (free): `{ ids: [...] }` (1 to 100 UUIDs; advances up to 40 pending jobs per call)
+- `get_batch` (free, read-only): `{ batch_id, operation?, view?: "summary" | "compact" | "csv" | "full", status_filter?, limit?, offset? }` — tracks progress across the entire batch and exports paginated JSON or formula-safe CSV
+- `list_batches` (free, read-only): `{ operation?, limit? }` — lists recent MCP batches so you can resume runs across conversations
+- `get_jobs` (free, read-only): `{ ids: [...] }` (1 to 100 UUIDs; pure read-only status lookup while jobs settle automatically in the background)
 
 ## 3. Mandatory Pre-Flight & Budget Safety
 
@@ -46,8 +46,8 @@ MCP tools:
 ## 5. Async Execution & Polling Cadence
 
 - Every lookup is asynchronous. Single and batch MCP calls dispatch immediately (batches eagerly dispatch up to 40 rows on submit) and return durable job ID(s) / `batch_id`. **A pending (`queued` / `running`) return is normal, not an error.**
-- For single lookups or explicit-key batches, poll pending jobs via `get_jobs` (up to 100 IDs/call via MCP advancing up to 40 pending jobs, or 20 IDs/call via `POST /api/v1/jobs/batch`) every **8 to 10 seconds**.
-- For bulk runs with a `batch_id`, poll `get_batch({ batch_id, view: "summary" })` every **8 to 10 seconds** (each call advances up to 40 pending jobs while keeping token usage tiny). Once `done: true`, fetch results with `view: "compact"` or `view: "csv"` (paginated up to 200 rows/page, with optional `status_filter`). Use `list_batches` to find prior runs in a fresh conversation.
+- For single lookups or explicit-key batches, poll pending jobs via `get_jobs` (up to 100 IDs/call via MCP, read-only; or 20 IDs/call via `POST /api/v1/jobs/batch`) every **8 to 10 seconds** while background workers advance and settle jobs automatically.
+- For bulk runs with a `batch_id`, always check `counts.failed === 0` on submit before relying on `get_batch` completion, then poll `get_batch({ batch_id, view: "summary" })` every **8 to 10 seconds** (free, pure read-only, minimal tokens). Once `done: true`, fetch results with `view: "compact"` or `view: "csv"` (paginated up to 200 rows/page, with optional `status_filter`). Use `list_batches` to find prior runs in a fresh conversation.
 - Stop polling when `execution_state` is:
   - `complete`: read `result` and `billing` (`charged` or `released`)
   - `incomplete`: stage timed out or failed; `billing` is `released` ($0.00)

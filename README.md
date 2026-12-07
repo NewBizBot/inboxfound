@@ -3,7 +3,7 @@
 Live-checked B2B work email finder and verifier built for **Claude Code**, **Claude.ai**, **ChatGPT Apps / Connectors**, **Cursor**, **Codex**, and APIs.
 
 - **Hosted Streamable HTTP MCP:** `https://inboxfound.com/api/mcp`
-- **Authentication:** One-click **OAuth 2.1** (PKCE S256, `refresh_token`, `offline_access`, RFC 9728 / RFC 8414 / OIDC discovery) or `Authorization: Bearer $INBOXFOUND_API_KEY`
+- **Authentication:** One-click **OAuth 2.1** (PKCE S256, rotating `refresh_token`, `offline_access`, RFC 9728 / RFC 8414 discovery) or `Authorization: Bearer $INBOXFOUND_API_KEY`
 - **Pricing:** `$0.008` per qualified find · `$0.002` per definite verify · **`$0.00`** on `not_found`, unresolved `catch_all`, `unknown`, and `incomplete` · catch-all profile matching included at no surcharge · **500 verified finds free** (no card, no subscriptions, credits never expire)
 - **Spend Safety:** Pure prepaid balance (`Auto top-up` off by default) + deterministic idempotent retries (`$0.00` on replay)
 
@@ -71,9 +71,9 @@ npx skills add NewBizBot/inboxfound
 | `verify_email` | `$0.002` if `valid`/`invalid`, else `$0` | Verify an email live against its mail host, including catch-all profile linkage at no surcharge. |
 | `find_emails_batch` | Same per hit | Bulk-admit up to **1,000 rows/call** via JSON `jobs` or inline `csv` (optional per-row keys, shared `batch_id` across 1,000-row chunks, auto-compact summary >50 rows). |
 | `verify_emails_batch` | Same per hit | Bulk-admit up to **1,000 emails/call** via JSON `jobs`, headered CSV, or newline-separated email lists. |
-| `get_batch` | Free | Track aggregate progress, advance up to 40 pending jobs, and export paginated JSON or formula-safe CSV by `batch_id`. |
-| `list_batches` | Free | List recent bulk batches with counts and spend to resume runs across conversations. |
-| `get_jobs` | Free | Read 1–100 job UUIDs in one call and advance up to 40 pending jobs. |
+| `get_batch` | Free (read-only) | Track aggregate progress and export paginated JSON or formula-safe CSV by `batch_id`. |
+| `list_batches` | Free (read-only) | List recent bulk batches with counts and spend to resume runs across conversations. |
+| `get_jobs` | Free (read-only) | Read 1–100 job UUIDs in one call while background workers advance and settle jobs automatically. |
 
 ---
 
@@ -90,7 +90,7 @@ npx skills add NewBizBot/inboxfound
 - **Official MCP Registry:** `com.inboxfound/mcp` (`https://registry.modelcontextprotocol.io/v0/servers?search=inboxfound`)
 - **MCP Server Card:** `https://inboxfound.com/.well-known/mcp/server-card.json`
 - **OAuth Protected Resource Metadata (RFC 9728):** `https://inboxfound.com/.well-known/oauth-protected-resource/api/mcp`
-- **OAuth Authorization Server / OIDC Metadata:** `https://inboxfound.com/.well-known/oauth-authorization-server` · `https://inboxfound.com/.well-known/openid-configuration`
+- **OAuth Authorization Server Metadata (RFC 8414):** `https://inboxfound.com/.well-known/oauth-authorization-server`
 - **Agent Playbook (`SKILL.md`):** `https://inboxfound.com/skill.md`
 - **LLM Index:** `https://inboxfound.com/llms.txt`
 - **REST OpenAPI 3.1 Spec:** `https://inboxfound.com/openapi.yaml`
